@@ -15,10 +15,10 @@
           v-animate="{ delay: (i * 0.15) + 's' }">
           <!-- Screenshot Visual -->
           <div class="project-visual" @click="goToProject(project.url)">
-            <div class="project-screenshot">
+            <div class="project-screenshot" :style="{ background: project.gradient || '#0d0d12' }">
               <!-- Real screenshot (show if image loads) -->
               <img :src="project.screenshot" :alt="project.title + ' preview'" class="screenshot-img"
-                :style="{ objectPosition: project.screenshotPosition || 'top left' }"
+                :style="{ objectFit: project.screenshotFit || 'cover', objectPosition: project.screenshotPosition || 'top left' }"
                 @error="project.imgError = true" v-show="!project.imgError" />
               <!-- Gradient fallback (show if no screenshot) -->
               <div class="screenshot-fallback" :style="{ background: project.gradient }" v-show="project.imgError">
@@ -131,6 +131,7 @@ export default {
           tech: ['JavaScript', 'Chrome Extension APIs', 'DevTools'],
           url: 'https://chromewebstore.google.com/detail/ldkplcfnffeaeejclklfbfgfkaimpnod',
           screenshot: screenshotClearvue,
+          screenshotFit: 'contain',
           screenshotPosition: 'center',
           imgError: false,
           icon: 'mdi-google-chrome',
