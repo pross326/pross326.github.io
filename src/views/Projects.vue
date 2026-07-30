@@ -155,6 +155,13 @@ export default {
       ],
       otherProjects: [
         {
+          title: 'ClearVue',
+          description: 'A Chrome DevTools extension that explains API calls, Vue components, and errors in plain English. Published on the Chrome Web Store with zero permissions and zero data collected.',
+          tech: ['JavaScript', 'Chrome Extension APIs', 'DevTools'],
+          icon: 'mdi-google-chrome',
+          url: 'https://chromewebstore.google.com/detail/ldkplcfnffeaeejclklfbfgfkaimpnod',
+        },
+        {
           title: 'Memento Mori',
           description: 'A Vue.js app inspired by Stoic philosophy, built to promote daily mindfulness and intentional living.',
           tech: ['Vue.js', 'CSS3'],
