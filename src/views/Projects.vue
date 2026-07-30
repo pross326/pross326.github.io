@@ -18,6 +18,7 @@
             <div class="project-screenshot">
               <!-- Real screenshot (show if image loads) -->
               <img :src="project.screenshot" :alt="project.title + ' preview'" class="screenshot-img"
+                :style="{ objectPosition: project.screenshotPosition || 'top left' }"
                 @error="project.imgError = true" v-show="!project.imgError" />
               <!-- Gradient fallback (show if no screenshot) -->
               <div class="screenshot-fallback" :style="{ background: project.gradient }" v-show="project.imgError">
@@ -130,6 +131,7 @@ export default {
           tech: ['JavaScript', 'Chrome Extension APIs', 'DevTools'],
           url: 'https://chromewebstore.google.com/detail/ldkplcfnffeaeejclklfbfgfkaimpnod',
           screenshot: screenshotClearvue,
+          screenshotPosition: 'center',
           imgError: false,
           icon: 'mdi-google-chrome',
           gradient: 'linear-gradient(135deg, #4ade9b 0%, #0d6a74 100%)',
