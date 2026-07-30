@@ -107,7 +107,6 @@ import poster2 from '/src/assets/goblikon.png';
 import poster3 from '/src/assets/morril.png';
 import poster4 from '/src/assets/virzi.png';
 import poster5 from '/src/assets/timdillon.png';
-import screenshotRestaurant from '/src/assets/project-restaurant-rater.png';
 import screenshotHealth from '/src/assets/project-health-ai-dashboard.png';
 
 export default {
@@ -117,22 +116,22 @@ export default {
       posters: [poster1, poster2, poster3, poster4, poster5],
       featuredProjects: [
         {
-          title: 'Restaurant Rater',
-          label: 'Featured: Full-Stack Social App',
-          description: 'A social check-in app for logging and sharing restaurant experiences with friends. Users search via Google Places API, rate across four dimensions, log orders by course, and share with companions.',
+          title: 'ClearVue',
+          label: 'Featured: Chrome DevTools Extension',
+          description: 'A Chrome DevTools panel that explains what a Vue app is actually doing, translating API calls, component structure, auth issues, and console errors into plain English. Published live on the Chrome Web Store.',
           highlights: [
-            'Real-time social feed with photo cards, likes & comments',
-            'Google Places autocomplete with live photo previews',
-            'Multi-dimensional rating with auto-calculated composite scores',
-            'Auto-healing photo system that refreshes expired image URLs',
-            'JWT-based auth via Supabase with Row Level Security',
+            'Live network tab that explains each request in plain language',
+            'Full Vue component tree inspector with props & data',
+            'Flags auth/token issues and accessibility problems automatically',
+            'Zero permissions requested, zero data collected',
+            'Built entirely with vanilla JS and the Chrome DevTools API',
           ],
-          tech: ['Vue 3', 'Vuetify 3', 'Supabase', 'Google Places API', 'Vercel'],
-          url: 'https://restaurant-rater-psi.vercel.app/',
-          screenshot: screenshotRestaurant,
-          imgError: false,
-          icon: 'mdi-silverware-fork-knife',
-          gradient: 'linear-gradient(135deg, #f97316 0%, #ef4444 100%)',
+          tech: ['JavaScript', 'Chrome Extension APIs', 'DevTools'],
+          url: 'https://chromewebstore.google.com/detail/ldkplcfnffeaeejclklfbfgfkaimpnod',
+          screenshot: null,
+          imgError: true,
+          icon: 'mdi-google-chrome',
+          gradient: 'linear-gradient(135deg, #4ade9b 0%, #0d6a74 100%)',
         },
         {
           title: 'Health AI Dashboard',
@@ -155,11 +154,11 @@ export default {
       ],
       otherProjects: [
         {
-          title: 'ClearVue',
-          description: 'A Chrome DevTools extension that explains API calls, Vue components, and errors in plain English. Published on the Chrome Web Store with zero permissions and zero data collected.',
-          tech: ['JavaScript', 'Chrome Extension APIs', 'DevTools'],
-          icon: 'mdi-google-chrome',
-          url: 'https://chromewebstore.google.com/detail/ldkplcfnffeaeejclklfbfgfkaimpnod',
+          title: 'Restaurant Rater',
+          description: 'A social check-in app for logging and sharing restaurant experiences, with Google Places search and multi-dimensional ratings.',
+          tech: ['Vue 3', 'Vuetify 3', 'Supabase'],
+          icon: 'mdi-silverware-fork-knife',
+          url: 'https://restaurant-rater-psi.vercel.app/',
         },
         {
           title: 'Memento Mori',
@@ -174,13 +173,6 @@ export default {
           tech: ['HTML', 'JavaScript', 'WCAG'],
           icon: 'mdi-human',
           url: 'https://paulrossdev.github.io/index.html',
-        },
-        {
-          title: 'Portfolio (This Site)',
-          description: 'This portfolio itself, a Vue 3 + Vuetify SPA with custom theming, animations, and responsive design.',
-          tech: ['Vue 3', 'Vuetify 3', 'Vite'],
-          icon: 'mdi-web',
-          url: null,
         },
       ],
     };
