@@ -108,6 +108,7 @@ import poster3 from '/src/assets/morril.png';
 import poster4 from '/src/assets/virzi.png';
 import poster5 from '/src/assets/timdillon.png';
 import screenshotHealth from '/src/assets/project-health-ai-dashboard.png';
+import screenshotClearvue from '/src/assets/project-clearvue.png';
 
 export default {
   name: "ProjectsView",
@@ -128,8 +129,8 @@ export default {
           ],
           tech: ['JavaScript', 'Chrome Extension APIs', 'DevTools'],
           url: 'https://chromewebstore.google.com/detail/ldkplcfnffeaeejclklfbfgfkaimpnod',
-          screenshot: null,
-          imgError: true,
+          screenshot: screenshotClearvue,
+          imgError: false,
           icon: 'mdi-google-chrome',
           gradient: 'linear-gradient(135deg, #4ade9b 0%, #0d6a74 100%)',
         },
