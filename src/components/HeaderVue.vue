@@ -1,9 +1,16 @@
 <template>
   <header class="site-header" :class="{ 'header-scrolled': isScrolled, 'header-hidden': isHidden }">
     <div class="header-inner">
-      <div class="logo" @click="scrollToSection('home')">
-        <span class="logo-text">PR</span>
-        <span class="logo-dot">.</span>
+      <div class="logo-group">
+        <div class="logo" @click="scrollToSection('home')">
+          <span class="logo-text">PR</span>
+          <span class="logo-dot">.</span>
+        </div>
+
+        <span v-if="visitorCount !== null" class="visitor-counter">
+          <v-icon size="13">mdi-eye-outline</v-icon>
+          {{ visitorCount.toLocaleString() }}
+        </span>
       </div>
 
       <!-- Desktop Nav -->
@@ -64,6 +71,10 @@
 </template>
 
 <script>
+// Public visitor counter, backed by the free Abacus counting API
+// (https://abacus.jasoncameron.dev). Counter was created starting at 850.
+const COUNTER_URL = "https://abacus.jasoncameron.dev/hit/paulrossdev.com/site-visits";
+
 export default {
   data() {
     return {
@@ -72,6 +83,7 @@ export default {
       isHidden: false,
       activeSection: 'home',
       mobileMenu: false,
+      visitorCount: null,
       navItems: [
         { id: 'home', label: 'Home' },
         { id: 'about', label: 'About' },
@@ -84,6 +96,15 @@ export default {
   mounted() {
     window.addEventListener("scroll", this.handleScroll);
     this.handleScroll();
+
+    fetch(COUNTER_URL)
+      .then((res) => res.json())
+      .then((data) => {
+        this.visitorCount = data.value;
+      })
+      .catch(() => {
+        // Fail silently if the counter service is unreachable
+      });
   },
   beforeUnmount() {
     window.removeEventListener("scroll", this.handleScroll);
@@ -152,6 +173,12 @@ export default {
   justify-content: space-between;
 }
 
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .logo {
   cursor: pointer;
   display: flex;
@@ -160,6 +187,20 @@ export default {
   font-weight: 800;
   letter-spacing: -0.5px;
   user-select: none;
+}
+
+.visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  white-space: nowrap;
 }
 
 .logo-text {
@@ -262,6 +303,12 @@ export default {
 
   .mobile-menu-btn {
     display: flex;
+  }
+}
+
+@media (max-width: 420px) {
+  .visitor-counter {
+    display: none;
   }
 }
 </style>

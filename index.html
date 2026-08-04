@@ -26,6 +26,17 @@
   <meta property="og:url" content="https://paulrossdev.com/">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0a0f1c">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GQV60M3C2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    // send_page_view is disabled here because this is a single-page app;
+    // page views are sent manually on route change (see src/router/index.js)
+    gtag('config', 'G-9GQV60M3C2', { send_page_view: false });
+  </script>
 </head>
 
 <body>
