@@ -248,7 +248,7 @@ export default {
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 64px;
+    gap: 44px;
   }
 
   .photo-col {
@@ -265,12 +265,44 @@ export default {
   }
 
   .chips {
-    gap: 10px;
+    gap: 8px;
+    margin-bottom: 28px;
   }
 
+  /* compact chips so they sit side by side instead of one per line */
   .chips li {
-    font-size: 0.95rem;
-    padding: 5px 14px 5px 5px;
+    font-size: 0.88rem;
+    gap: 7px;
+    padding: 4px 11px 4px 4px;
+    border-radius: 12px;
+  }
+
+  .chip-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .hero {
+    padding: calc(var(--header-h) + 28px) 0 48px;
+  }
+
+  .name {
+    margin-bottom: 18px;
+  }
+
+  .lede {
+    margin-bottom: 20px;
+  }
+
+  .actions {
+    margin-bottom: 22px;
+  }
+
+  .photo-col {
+    width: 68%;
+    justify-self: center;
+    margin-left: 0;
   }
 }
 

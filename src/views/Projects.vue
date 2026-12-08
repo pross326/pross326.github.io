@@ -215,6 +215,7 @@ export default {
 .metric {
   display: inline-flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 8px;
   margin: -6px 0 20px;
   padding: 8px 14px;
@@ -226,6 +227,7 @@ export default {
 }
 
 .metric strong {
+  white-space: nowrap;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--c);
@@ -552,7 +554,18 @@ export default {
 
 @media (max-width: 960px) {
   .study {
-    padding: 56px 0;
+    padding: 40px 0;
+  }
+
+  /* on phones, frames hug their image instead of holding a fixed 4:3 box */
+  .frame {
+    aspect-ratio: auto;
+    padding: 18px;
+  }
+
+  .also {
+    margin-top: 16px;
+    padding-top: 36px;
   }
 
   .study-top {
