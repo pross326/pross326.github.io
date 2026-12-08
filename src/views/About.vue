@@ -1,118 +1,56 @@
 <template>
-  <section id="about" class="about-section">
-    <v-container class="about-container">
-      <div class="section-header" v-animate>
-        <span class="section-tag">About Me</span>
-        <h2 class="section-title">Developer, designer, problem solver.</h2>
-        <p class="section-subtitle">
-          From the classroom to the codebase. I bring empathy, clarity, and creativity to every project.
+  <section id="about" class="section">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <h2 class="section-title">From the classroom to AI-first development</h2>
+        <p>
+          I taught high school math for six years, then taught myself to code. The classroom never
+          really left: I'm at my best explaining a hard idea simply and making sure everyone in the
+          room is on the same page.
         </p>
+        <p>
+          Next, I want to lead AI-first development. I'm getting there by building the tools myself
+          and training in situational leadership.
+        </p>
+
+        <figure class="quote">
+          <v-icon :icon="mdiFormatQuoteOpen" size="36" class="quote-mark" />
+          <blockquote>
+            While Paul is a young teacher, he displays professionalism and conscientiousness of a
+            seasoned veteran. His willingness to take on new challenges has made him even more versatile.
+          </blockquote>
+          <figcaption>Matthew Hittenmark, Director, Hyde Leadership Charter School</figcaption>
+        </figure>
       </div>
 
-      <v-row class="about-grid" justify="center">
-        <v-col cols="12" md="5">
-          <div class="about-text" v-animate="{ type: 'left', delay: '0.1s' }">
-            <p>
-              I'm a Front End Developer at <strong>Teleflex</strong> with a background that spans
-              education, design, and full-stack development. My path from mathematics teacher to
-              web developer gave me something most engineers don't have: the ability to explain
-              complex ideas simply and design with the end user in mind.
-            </p>
-            <p>
-              I specialize in <strong>Vue.js</strong> and <strong>Vuetify</strong>, building
-              responsive, accessible applications that feel as good as they look. Recently, I've
-              been diving deep into <strong>AI integration</strong>, building apps that leverage
-              Claude and other AI services to deliver intelligent, contextual experiences.
-            </p>
-            <p>
-              When I'm not coding, I'm designing comedy show posters in <strong>Figma</strong> for
-              stand-up comedians — a creative outlet that keeps my design instincts sharp and my
-              sense of humor sharper.
-            </p>
-          </div>
-        </v-col>
-
-        <v-col cols="12" md="7">
-          <div class="skills-grid" v-animate="{ type: 'right', delay: '0.2s' }">
-            <div class="skill-category" v-for="cat in skillCategories" :key="cat.title">
-              <div class="skill-cat-header">
-                <v-icon :color="cat.color" size="18">{{ cat.icon }}</v-icon>
-                <span class="skill-cat-title">{{ cat.title }}</span>
-              </div>
-              <div class="skill-tags">
-                <span class="skill-tag" v-for="skill in cat.skills" :key="skill">{{ skill }}</span>
-              </div>
-            </div>
-          </div>
-        </v-col>
-      </v-row>
-
-      <!-- Testimonial -->
-      <div class="testimonial-block" v-animate="{ type: 'up', delay: '0.1s' }">
-        <v-icon size="28" color="primary" class="quote-icon">mdi-format-quote-open</v-icon>
-        <p class="testimonial-text">
-          While Paul is a young teacher, he displays professionalism and conscientiousness of a seasoned veteran.
-          His willingness to take on new challenges has made him even more versatile…
-          His professionalism and humility continue to grow as a model for students and staff alike.
-        </p>
-        <span class="testimonial-attribution">— Matthew Hittenmark, Director, Hyde Leadership Charter</span>
+      <div class="toolbox">
+        <h3 class="toolbox-title"><v-icon :icon="mdiToolboxOutline" size="22" />My toolbox</h3>
+        <div v-for="g in skills" :key="g.area" class="group" :style="{ '--c': g.color }">
+          <p class="group-name">{{ g.area }}</p>
+          <ul>
+            <li v-for="s in g.list" :key="s">{{ s }}</li>
+          </ul>
+        </div>
       </div>
-
-      <!-- Stats row -->
-      <v-row class="stats-row" justify="center">
-        <v-col cols="6" sm="3" v-for="(stat, i) in stats" :key="stat.label">
-          <div class="stat-item" v-animate="{ type: 'scale', delay: (i * 0.1 + 0.1) + 's' }">
-            <span class="stat-number">{{ stat.value }}</span>
-            <span class="stat-label">{{ stat.label }}</span>
-          </div>
-        </v-col>
-      </v-row>
-    </v-container>
+    </div>
   </section>
 </template>
 
 <script>
+import { mdiFormatQuoteOpen, mdiToolboxOutline } from "@mdi/js";
+
 export default {
   name: "AboutView",
   data() {
     return {
-      skillCategories: [
-        {
-          title: 'Frontend',
-          icon: 'mdi-code-braces',
-          color: '#6366f1',
-          skills: ['Vue.js', 'Vuetify', 'JavaScript', 'HTML5', 'CSS', 'Vuex', 'Pinia', 'Quasar', 'Bootstrap', 'Axios'],
-        },
-        {
-          title: 'Backend & Data',
-          icon: 'mdi-server-outline',
-          color: '#8b5cf6',
-          skills: ['Python', 'Django', 'ASP.NET', 'C#', 'SQL', 'REST APIs', 'JSON', 'Strapi', 'Cognito', 'Supabase'],
-        },
-        {
-          title: 'AI & Generative Tech',
-          icon: 'mdi-robot-outline',
-          color: '#a78bfa',
-          skills: ['Claude AI', 'ChatGPT', 'LLaMA-2', 'Prompt Engineering', 'GenAI Integration', 'AI-Powered UX'],
-        },
-        {
-          title: 'Design & Accessibility',
-          icon: 'mdi-palette-outline',
-          color: '#f472b6',
-          skills: ['UI/UX Design', 'Responsive Design', 'WCAG / A11Y', 'NVDA', 'Figma'],
-        },
-        {
-          title: 'Tools & Workflow',
-          icon: 'mdi-wrench-outline',
-          color: '#10b981',
-          skills: ['Git', 'Bitbucket', 'Azure', 'Vite', 'Vercel', 'Postman', 'Jira', 'Confluence', 'Sourcetree', 'VS Code'],
-        },
-      ],
-      stats: [
-        { value: '4+', label: 'Years at Teleflex' },
-        { value: 'Vue.js', label: 'Core Specialty' },
-        { value: 'AI', label: 'Certified' },
-        { value: 'M.S.', label: 'Marist College' },
+      mdiFormatQuoteOpen,
+      mdiToolboxOutline,
+      skills: [
+        { area: "Front end", color: "var(--pen)", list: ["Vue 3", "Vuetify", "TypeScript", "JavaScript", "Pinia", "HTML", "CSS"] },
+        { area: "Back end", color: "var(--green)", list: ["Node.js", "Express", "C#", ".NET", "SQL Server", "SQLite", "REST APIs"] },
+        { area: "AI", color: "var(--highlighter)", list: ["Claude", "Copilot Studio", "LLM workflows", "Prompt design"] },
+        { area: "Design", color: "var(--red-pen)", list: ["UI/UX", "Figma", "Design systems", "WCAG 2.1 AA", "Screen reader testing"] },
+        { area: "Tooling", color: "var(--graphite)", list: ["Git", "Bitbucket", "GitHub", "Playwright", "Azure", "Vite", "Jira"] },
       ],
     };
   },
@@ -120,179 +58,99 @@ export default {
 </script>
 
 <style scoped>
-.about-section {
-  padding: 72px 0 56px;
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.about-text > p {
+  font-size: 1.125rem;
+  max-width: 54ch;
+  margin-bottom: 18px;
+}
+
+.quote {
   position: relative;
+  margin-top: 36px;
+  padding: 26px 26px 22px 30px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+  border-left: 3px solid var(--red-pen);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  max-width: 56ch;
 }
 
-.about-container {
-  max-width: 1200px;
+.quote-mark {
+  color: var(--red-pen);
+  margin-bottom: 4px;
 }
 
-.section-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.section-tag {
-  display: inline-block;
-  padding: 5px 14px;
-  background: rgba(99,102,241,0.1);
-  border: 1px solid var(--border-subtle);
-  border-radius: 100px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--accent-primary);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.section-title {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-}
-
-.section-subtitle {
+.quote blockquote {
   font-size: 1.1rem;
-  color: var(--text-muted);
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 10px;
 }
 
-.about-text p {
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 14px;
+.quote figcaption {
+  color: var(--graphite);
   font-size: 0.95rem;
 }
 
-.about-text strong {
-  color: var(--text-primary);
-  font-weight: 600;
+.toolbox {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--card-radius);
+  padding: 26px;
+  box-shadow: var(--card-shadow);
 }
 
-/* 2-column skills grid */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-/* Last item spans full width if count is odd */
-.skill-category:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
-.skill-category {
-  padding: 12px 14px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  transition: all 0.3s ease;
-}
-
-.skill-category:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-}
-
-.skill-cat-header {
+.toolbox-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
 }
 
-.skill-cat-title {
+.group + .group {
+  margin-top: 16px;
+}
+
+.group-name {
   font-weight: 600;
-  font-size: 0.88rem;
-  color: var(--text-primary);
+  font-size: 0.95rem;
+  color: var(--c);
+  margin-bottom: 6px;
 }
 
-.skill-tags {
+.group ul {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.skill-tag {
+.group li {
+  font-size: 0.88rem;
   padding: 3px 10px;
-  background: rgba(99,102,241,0.08);
-  border: 1px solid rgba(99,102,241,0.12);
-  border-radius: 8px;
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
+  border-radius: 999px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
 }
 
-.testimonial-block {
-  margin: 40px auto 40px;
-  max-width: 760px;
-  padding: 24px 28px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent-primary);
-  border-radius: 16px;
-  position: relative;
-}
-
-.quote-icon {
-  margin-bottom: 8px;
-  opacity: 0.6;
-}
-
-.testimonial-text {
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  font-style: italic;
-  margin-bottom: 12px;
-}
-
-.testimonial-attribution {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.stats-row {
-  margin-top: 0;
-  padding-top: 32px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.stat-item {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.stat-number {
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--accent-primary);
-  letter-spacing: -0.5px;
-}
-
-.stat-label {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-@media (max-width: 600px) {
-  .skills-grid {
+@media (max-width: 900px) {
+  .about-grid {
     grid-template-columns: 1fr;
-  }
-  .skill-category:last-child:nth-child(odd) {
-    grid-column: auto;
+    gap: 40px;
   }
 }
 </style>

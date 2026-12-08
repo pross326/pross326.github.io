@@ -1,141 +1,96 @@
 <template>
-  <header class="site-header" :class="{ 'header-scrolled': isScrolled, 'header-hidden': isHidden }">
-    <div class="header-inner">
-      <div class="logo-group">
-        <div class="logo" @click="scrollToSection('home')">
-          <span class="logo-text">PR</span>
-          <span class="logo-dot">.</span>
-        </div>
+  <header class="site-header" :class="{ scrolled: isScrolled }">
+    <div class="wrap header-inner">
+      <a href="#home" class="logo">PR<span class="logo-dot" aria-hidden="true">.</span><span class="visually-hidden"> Paul Ross, back to top</span></a>
 
-        <span v-if="visitorCount !== null" class="visitor-counter">
-          <v-icon size="13">mdi-eye-outline</v-icon>
-          {{ visitorCount.toLocaleString() }}
-        </span>
-      </div>
+      <span v-if="visitorCount !== null" class="visits" :title="`${visitorCount.toLocaleString()} site visits`">
+        {{ visitorCount.toLocaleString() }} visits
+      </span>
 
-      <!-- Desktop Nav -->
-      <nav class="nav-links desktop-nav">
-        <a
-          v-for="item in navItems"
-          :key="item.id"
-          @click.prevent="scrollToSection(item.id)"
+      <nav class="nav desktop" aria-label="Sections">
+        <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`"
           :class="{ active: activeSection === item.id }"
-        >
-          {{ item.label }}
-        </a>
+          :aria-current="activeSection === item.id ? 'true' : null">{{ item.label }}</a>
       </nav>
 
-      <v-btn
-        class="cta-header-btn desktop-nav"
-        color="primary"
-        size="small"
-        @click="scrollToSection('contact')"
-      >
-        <v-icon start size="small">mdi-email-outline</v-icon>
-        Let's Talk
-      </v-btn>
+      <a class="btn btn-primary btn-sm desktop" href="mailto:pross326@gmail.com">Email me</a>
 
-      <!-- Mobile Menu Button -->
-      <v-btn
-        icon
-        variant="text"
-        class="mobile-menu-btn"
-        @click="mobileMenu = !mobileMenu"
-      >
-        <v-icon color="white">{{ mobileMenu ? 'mdi-close' : 'mdi-menu' }}</v-icon>
-      </v-btn>
+      <button class="menu-btn" type="button" :aria-expanded="String(mobileMenu)" aria-controls="mobile-nav"
+        @click="mobileMenu = !mobileMenu">
+        <v-icon :icon="mobileMenu ? mdiClose : mdiMenu" />
+        <span class="visually-hidden">Menu</span>
+      </button>
     </div>
 
-    <!-- Mobile Nav Drawer -->
-    <transition name="slide-down">
-      <div v-if="mobileMenu" class="mobile-nav">
-        <a
-          v-for="item in navItems"
-          :key="item.id"
-          @click.prevent="scrollToSection(item.id); mobileMenu = false"
-          class="mobile-nav-link"
-        >
-          {{ item.label }}
-        </a>
-        <v-btn
-          color="primary"
-          block
-          class="mt-3"
-          @click="scrollToSection('contact'); mobileMenu = false"
-        >
-          Let's Talk
-        </v-btn>
-      </div>
-    </transition>
+    <nav v-if="mobileMenu" id="mobile-nav" class="mobile-nav" aria-label="Sections">
+      <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" @click="mobileMenu = false">{{ item.label }}</a>
+    </nav>
   </header>
+
+  <!-- Phones: the three things a recruiter wants, always one tap away -->
+  <nav class="action-bar" aria-label="Quick contact">
+    <a href="mailto:pross326@gmail.com"><v-icon :icon="mdiEmailOutline" size="20" />Email</a>
+    <a :href="resumeUrl" target="_blank" rel="noopener"><v-icon :icon="mdiFileDocumentOutline" size="20" />Resume</a>
+    <a href="https://www.linkedin.com/in/paul-ross-ny-nc/" target="_blank" rel="noopener"><v-icon :icon="mdiLinkedin" size="20" />LinkedIn</a>
+  </nav>
 </template>
 
 <script>
-// Public visitor counter, backed by the free Abacus counting API
-// (https://abacus.jasoncameron.dev). Counter was created starting at 850.
-const COUNTER_URL = "https://abacus.jasoncameron.dev/hit/paulrossdev.com/site-visits";
+import { mdiMenu, mdiClose, mdiEmailOutline, mdiFileDocumentOutline, mdiLinkedin } from "@mdi/js";
+import resumeUrl from "../assets/PaulRossResume2026.pdf?url";
+
+// Public visitor counter (free Abacus API, https://abacus.jasoncameron.dev).
+// Only the live site adds a visit; local development just reads the count.
+const COUNTER = "https://abacus.jasoncameron.dev/{action}/paulrossdev.com/site-visits";
+const IS_LIVE = ["paulrossdev.com", "www.paulrossdev.com"].includes(window.location.hostname);
 
 export default {
+  name: "HeaderVue",
   data() {
     return {
-      lastScrollY: 0,
+      mdiMenu,
+      mdiClose,
+      mdiEmailOutline,
+      mdiFileDocumentOutline,
+      mdiLinkedin,
+      resumeUrl,
       isScrolled: false,
-      isHidden: false,
-      activeSection: 'home',
+      activeSection: "home",
       mobileMenu: false,
       visitorCount: null,
       navItems: [
-        { id: 'home', label: 'Home' },
-        { id: 'about', label: 'About' },
-        { id: 'projects', label: 'Projects' },
-        { id: 'certifications', label: 'Credentials' },
-        { id: 'contact', label: 'Contact' },
+        { id: "work", label: "Work" },
+        { id: "design", label: "Design" },
+        { id: "about", label: "About" },
+        { id: "experience", label: "Experience" },
+        { id: "contact", label: "Contact" },
       ],
     };
   },
   mounted() {
-    window.addEventListener("scroll", this.handleScroll);
+    window.addEventListener("scroll", this.handleScroll, { passive: true });
     this.handleScroll();
 
-    fetch(COUNTER_URL)
+    fetch(COUNTER.replace("{action}", IS_LIVE ? "hit" : "get"))
       .then((res) => res.json())
       .then((data) => {
-        this.visitorCount = data.value;
+        if (typeof data.value === "number") this.visitorCount = data.value;
       })
-      .catch(() => {
-        // Fail silently if the counter service is unreachable
-      });
+      .catch(() => {});
   },
   beforeUnmount() {
     window.removeEventListener("scroll", this.handleScroll);
   },
   methods: {
-    scrollToSection(id) {
-      const section = document.getElementById(id);
-      if (section) {
-        const headerHeight = 80;
-        const sectionPosition = section.offsetTop - headerHeight;
-        window.scrollTo({
-          top: sectionPosition,
-          behavior: "smooth",
-        });
-      }
-    },
     handleScroll() {
-      const currentScrollY = window.scrollY;
-      this.isScrolled = currentScrollY > 50;
-      this.isHidden = currentScrollY > this.lastScrollY && currentScrollY > 300;
-      this.lastScrollY = currentScrollY;
-
-      // Update active section
-      const sections = this.navItems.map(item => item.id);
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && section.offsetTop - 150 <= currentScrollY) {
-          this.activeSection = sections[i];
-          break;
-        }
+      const y = window.scrollY;
+      this.isScrolled = y > 12;
+      let current = "home";
+      for (const item of this.navItems) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop - 160 <= y) current = item.id;
       }
+      this.activeSection = current;
     },
   },
 };
@@ -144,171 +99,147 @@ export default {
 <style scoped>
 .site-header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 16px 0;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  inset: 0 0 auto;
+  z-index: 100;
+  background: rgba(14, 21, 36, 0.86);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
 }
 
-.header-scrolled {
-  background: rgba(10, 15, 28, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 10px 0;
-}
-
-.header-hidden {
-  transform: translateY(-100%);
+.site-header.scrolled {
+  border-bottom-color: var(--rule);
 }
 
 .header-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+  height: var(--header-h);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.logo-group {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .logo {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  user-select: none;
-}
-
-.visitor-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  padding: 4px 10px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
-  white-space: nowrap;
-}
-
-.logo-text {
-  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 0;
 }
 
 .logo-dot {
-  color: var(--accent-primary);
-  font-size: 2rem;
-  line-height: 1;
+  color: var(--pen);
 }
 
-.nav-links {
-  display: flex;
-  gap: 32px;
-  align-items: center;
+.btn-sm {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
 }
 
-.nav-links a {
-  color: var(--text-secondary);
-  font-weight: 500;
-  font-size: 0.9rem;
-  letter-spacing: 0.3px;
-  cursor: pointer;
-  position: relative;
-  padding: 4px 0;
-  transition: color 0.25s ease;
-}
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--accent-gradient);
-  border-radius: 1px;
-  transition: width 0.3s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--text-primary);
-}
-
-.nav-links a:hover::after,
-.nav-links a.active::after {
-  width: 100%;
-}
-
-.cta-header-btn {
-  font-weight: 600;
+.visits {
   font-size: 0.85rem;
-  letter-spacing: 0.3px;
-  text-transform: none;
+  color: var(--graphite);
+  font-variant-numeric: tabular-nums;
 }
 
-.mobile-menu-btn {
-  display: none;
-}
-
-.mobile-nav {
-  padding: 16px 24px 24px;
+.nav {
+  margin-left: auto;
   display: flex;
-  flex-direction: column;
   gap: 4px;
 }
 
-.mobile-nav-link {
-  color: var(--text-secondary);
+.nav a {
+  color: var(--graphite);
+  text-decoration: none;
   font-weight: 500;
-  font-size: 1rem;
-  padding: 12px 16px;
-  border-radius: 12px;
-  transition: all 0.2s ease;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav a.active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--red-pen);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.menu-btn {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  color: var(--ink);
   cursor: pointer;
 }
 
-.mobile-nav-link:hover {
-  color: var(--text-primary);
-  background: rgba(99, 102, 241, 0.1);
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 24px 16px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
 }
 
-.slide-down-enter-active,
-.slide-down-leave-active {
-  transition: all 0.3s ease;
+.mobile-nav a {
+  padding: 12px 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
 }
 
-.slide-down-enter-from,
-.slide-down-leave-to {
-  opacity: 0;
-  transform: translateY(-10px);
+.action-bar {
+  display: none;
 }
 
-@media (max-width: 768px) {
-  .desktop-nav {
-    display: none;
+@media (max-width: 860px) {
+  .desktop {
+    display: none !important;
   }
 
-  .mobile-menu-btn {
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .action-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 100;
+    background: var(--sheet);
+    border-top: 1px solid var(--rule);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -8px 24px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .action-bar a {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 60px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--pen);
+    text-decoration: none;
   }
-}
 
-@media (max-width: 420px) {
-  .visitor-counter {
-    display: none;
+  .action-bar a + a {
+    border-left: 1px solid var(--rule);
   }
 }
 </style>

@@ -1,11 +1,14 @@
 <template>
-  <v-app class="app-root">
+  <v-app>
+    <a href="#work" class="skip-link">Skip to work</a>
     <HeaderVue />
-    <v-main class="main-content">
+    <v-main>
       <Home />
-      <About />
+      <WhatIDo />
       <Projects />
-      <Certifications />
+      <DesignWork />
+      <About />
+      <Experience />
       <Contact />
     </v-main>
     <FooterVue />
@@ -14,32 +17,34 @@
 
 <script>
 import HeaderVue from "./components/HeaderVue.vue";
-import Home from "./views/Home.vue";
-import About from "./views/About.vue";
-import Projects from "./views/Projects.vue";
-import Certifications from "./views/Certifications.vue";
-import Contact from "./views/Contact.vue";
 import FooterVue from "./components/FooterVue.vue";
+import Home from "./views/Home.vue";
+import Projects from "./views/Projects.vue";
+import WhatIDo from "./views/WhatIDo.vue";
+import DesignWork from "./views/DesignWork.vue";
+import About from "./views/About.vue";
+import Experience from "./views/Experience.vue";
+import Contact from "./views/Contact.vue";
 
 export default {
-  components: {
-    HeaderVue,
-    Home,
-    About,
-    Projects,
-    Certifications,
-    Contact,
-    FooterVue,
-  },
+  components: { HeaderVue, FooterVue, Home, WhatIDo, Projects, DesignWork, About, Experience, Contact },
 };
 </script>
 
 <style>
-.app-root {
-  background: var(--bg-primary) !important;
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 200;
+  padding: 10px 14px;
+  background: var(--pen);
+  color: var(--on-pen);
+  border-radius: 4px;
 }
 
-.main-content {
-  background: var(--bg-primary);
+.skip-link:focus {
+  top: 12px;
+  color: var(--on-pen);
 }
 </style>

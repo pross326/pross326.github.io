@@ -1,80 +1,319 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
+/*
+  Design tokens: a graph-paper notebook after dark.
+  Paul taught math before he wrote software; the site reads like a worked solution:
+  chalk-white text on deep blue squared paper, pen-blue actions, red-pen notes in the margin.
+*/
 :root {
-  --bg-primary: #0a0f1c;
-  --bg-secondary: #111827;
-  --bg-card: #1a2035;
-  --bg-card-hover: #1f2847;
-  --accent-primary: #6366f1;
-  --accent-secondary: #8b5cf6;
-  --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
-  --accent-glow: rgba(99, 102, 241, 0.3);
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --border-subtle: rgba(99, 102, 241, 0.15);
-  --border-hover: rgba(99, 102, 241, 0.4);
-  --success: #10b981;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --paper: #0E1524;          /* page: deep blue graph paper */
+  --sheet: #151E31;          /* raised surfaces */
+  --grid: rgba(77, 168, 255, 0.06);
+  --rule: #26324A;           /* borders and dividers */
+  --ink: #E8EDF5;            /* primary text (15:1) */
+  --graphite: #A7B2C6;       /* secondary text (8.5:1) */
+  --pen: #4DA8FF;            /* accent: a clear sky blue, for trust and optimism */
+  --pen-dark: #8FC8FF;       /* hover */
+  --on-pen: #0B1220;         /* text on pen-blue buttons */
+  --pen-tint: #12304F;
+  --red-pen: #FF8F80;        /* margin notes, removed lines */
+  --margin-line: rgba(255, 143, 128, 0.45);
+  --green: #6ED39E;          /* added lines, success */
+  --highlighter: #FFD36E;    /* highlighter yellow: AI work, new things */
+  --green-tint: #14302A;
+  --code-bg: #090E19;        /* the PatchWork window */
+  --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  /* glass: frosted, translucent panels with a soft sheen and a lit top edge */
+  --card-radius: 18px;
+  --glass:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.04)),
+    rgba(18, 26, 44, 0.68);
+  --glass-line: rgba(255, 255, 255, 0.11);
+  --blur: blur(18px) saturate(150%);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 24px 48px -28px rgba(0, 0, 0, 0.9);
+  --stack: #243049;
+  --deep: #070B14;
+  color-scheme: dark;
+
+  --font: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: var(--font);
+
+  --radius: 6px;
+  --wrap: 1120px;
+  --header-h: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+/* soft color behind the glass; kept dim so text contrast holds everywhere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vw 42vw at 8% 12%, rgba(77, 168, 255, 0.16), transparent 70%),
+    radial-gradient(38vw 38vw at 92% 38%, rgba(77, 168, 255, 0.08), transparent 70%),
+    radial-gradient(40vw 40vw at 30% 92%, rgba(110, 211, 158, 0.09), transparent 70%);
 }
 
 body {
-  font-family: var(--font-sans);
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--paper);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
+/* Vuetify sets its own font and background; hand them back to the page */
+.v-application {
+  font-family: var(--font) !important;
+  background: transparent !important;
+  color: var(--ink) !important;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--accent-primary);
-  border-radius: 3px;
-}
-
-::selection {
-  background: var(--accent-primary);
-  color: white;
+/* Vuetify's reset loads after this file and sets monospace on code, so be more specific */
+body pre,
+body code,
+body kbd,
+body samp,
+body input,
+body textarea,
+body button {
+  font-family: var(--font);
 }
 
 a {
-  color: var(--accent-primary);
-  text-decoration: none;
-  transition: color 0.2s ease;
+  color: var(--pen);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--accent-secondary);
+  color: var(--pen-dark);
 }
 
-/* Global Vuetify overrides for tighter density */
-.v-container {
-  padding: 12px 24px !important;
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.v-row {
-  margin: -8px !important;
+::selection {
+  background: var(--pen);
+  color: var(--on-pen);
 }
 
-.v-col {
-  padding: 8px !important;
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- Layout ---------- */
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+
+.section-head {
+  position: relative;
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.008em;
+  margin-bottom: 14px;
+}
+
+.section-lede {
+  font-size: 1.125rem;
+  color: var(--graphite);
+  max-width: 62ch;
+}
+
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-head {
+    margin-bottom: 36px;
+  }
+
+}
+
+/*
+  Buttons: smooth and tactile. A soft highlight along the top, a glow underneath,
+  a gentle lift on hover and a press on click.
+*/
+.btn {
+  --lift: 0px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transform: translateY(var(--lift));
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    filter 0.22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn .btn-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn:hover {
+  --lift: -2px;
+}
+
+.btn:active {
+  --lift: 1px;
+  transition-duration: 0.06s;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--pen-dark);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.btn-primary {
+  color: var(--on-pen);
+  background: linear-gradient(180deg, #86C6FF 0%, #4DA8FF 55%, #3D99F2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(11, 18, 32, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 10px 24px -10px rgba(77, 168, 255, 0.65);
+}
+
+.btn-primary:hover {
+  color: var(--on-pen);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(11, 18, 32, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    0 18px 34px -12px rgba(77, 168, 255, 0.75);
+}
+
+.btn-primary:active {
+  filter: none;
+  box-shadow:
+    inset 0 2px 4px rgba(11, 18, 32, 0.28),
+    0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+.btn-quiet {
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.btn-quiet:hover {
+  color: var(--ink);
+  border-color: rgba(77, 168, 255, 0.6);
+  background-color: rgba(77, 168, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 24px -14px rgba(0, 0, 0, 0.9);
+}
+
+.btn-quiet:active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.btn:hover .nudge-down { transform: translateY(3px); }
+.btn:hover .nudge-right { transform: translateX(3px); }
+.btn:hover .nudge-up { transform: translate(2px, -2px); }
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  --lift: 0px;
+  filter: none;
+  cursor: not-allowed;
+  color: var(--graphite);
+  background: #1E283C;
+  border: 1px dashed #3A4762;
+  box-shadow: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

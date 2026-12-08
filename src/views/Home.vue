@@ -1,435 +1,286 @@
 <template>
-  <section id="home" class="hero-section">
-    <div class="hero-bg">
-      <div class="gradient-orb orb-1"></div>
-      <div class="gradient-orb orb-2"></div>
-      <div class="grid-overlay"></div>
-    </div>
+  <section id="home" class="hero" :class="{ ready }">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hello">
+          Hi, I'm
+        </p>
+        <h1 class="name">Paul Ross.</h1>
+        <p class="lede">
+          I figure out what users need, then design and build it. Lately I'm building AI tools to
+          show my team what AI-first development looks like.
+        </p>
 
-    <v-container class="hero-container">
-      <v-row align="center" justify="center" class="hero-row">
-        <v-col cols="12" md="7" class="hero-text-col">
-          <div class="hero-content" :class="{ 'animate-in': mounted }">
-            <div class="hero-badge">
-              <v-icon size="14" color="primary" class="mr-1">mdi-circle</v-icon>
-              <span>Available for opportunities</span>
-            </div>
+        <ul class="chips" aria-label="What I do">
+          <li style="--c: var(--red-pen)">
+            <span class="chip-icon"><v-icon :icon="mdiPaletteOutline" size="18" /></span>UI/UX design
+          </li>
+          <li style="--c: var(--pen)">
+            <span class="chip-icon"><v-icon :icon="mdiVuejs" size="18" /></span>Vue and Vuetify
+          </li>
+          <li style="--c: var(--highlighter)">
+            <span class="chip-icon"><v-icon :icon="mdiCreationOutline" size="18" /></span>AI workflows
+          </li>
+        </ul>
 
-            <h1 class="hero-name">Paul Ross</h1>
+        <div class="actions">
+          <a class="btn btn-primary" href="#work">
+            See my work
+            <svg class="btn-icon nudge-down" viewBox="0 0 24 24" aria-hidden="true"><path :d="mdiArrowDown" fill="currentColor" /></svg>
+          </a>
+          <a class="btn btn-quiet" :href="resumeUrl" target="_blank" rel="noopener">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path :d="mdiFileDocumentOutline" fill="currentColor" /></svg>
+            Resume (PDF)
+          </a>
+        </div>
 
-            <p class="hero-title">
-              Front End Developer <span class="accent-amp">&amp;</span> UI/UX Designer
-            </p>
-
-            <p class="hero-description">
-              I build polished, <span class="tech-hl">AI-integrated</span> web applications
-              with <span class="tech-hl">Vue.js</span> and <span class="tech-hl">Vuetify</span> —
-              from real-time social platforms to Claude-powered health dashboards.
-              Currently crafting interfaces at
-              <span class="company-hl">Teleflex</span>.
-            </p>
-
-            <div class="hero-actions">
-              <v-btn color="primary" size="large" class="hero-btn-primary" @click="scrollTo('projects')">
-                View My Work
-                <v-icon end>mdi-arrow-right</v-icon>
-              </v-btn>
-              <v-btn variant="outlined" size="large" class="hero-btn-secondary" @click="openResume">
-                <v-icon start>mdi-file-document-outline</v-icon>
-                Resume
-              </v-btn>
-            </div>
-
-            <div class="hero-socials">
-              <a href="https://github.com/pross326" target="_blank" rel="noopener" aria-label="GitHub">
-                <v-icon>mdi-github</v-icon>
-              </a>
-              <a href="https://www.linkedin.com/in/paul-ross-ny-nc/" target="_blank" rel="noopener"
-                aria-label="LinkedIn">
-                <v-icon>mdi-linkedin</v-icon>
-              </a>
-              <a href="mailto:pross326@gmail.com" aria-label="Email">
-                <v-icon>mdi-email-outline</v-icon>
-              </a>
-            </div>
-          </div>
-        </v-col>
-
-        <v-col cols="12" md="5" class="hero-image-col">
-          <div class="headshot-wrapper" :class="{ 'animate-in': mounted }">
-            <div class="headshot-glow"></div>
-            <img :src="headshotImage" alt="Paul Ross" class="headshot-img" @error="headshotImage = fallbackImage" />
-            <div class="headshot-ring"></div>
-          </div>
-        </v-col>
-      </v-row>
-
-      <div class="scroll-indicator" @click="scrollTo('about')">
-        <v-icon class="bounce" color="primary" size="28">mdi-chevron-double-down</v-icon>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Available for opportunities</p>
       </div>
-    </v-container>
+
+      <div class="photo-col">
+        <div class="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <img :src="photo" alt="Paul Ross smiling, in a light suit in front of greenery" width="560" height="602" />
+          <p class="polaroid-caption">Rolesville, NC</p>
+        </div>
+
+      </div>
+    </div>
   </section>
 </template>
 
 <script>
+import {
+  mdiFileDocumentOutline, mdiArrowDown, mdiVuejs, mdiPaletteOutline, mdiCreationOutline,
+} from "@mdi/js";
+import photo from "../assets/about-photo.webp";
+import resumeUrl from "../assets/PaulRossResume2026.pdf?url";
+
 export default {
   name: "HomeView",
   data() {
     return {
-      mounted: false,
-      headshotImage: new URL('/src/assets/headshot.jpg', import.meta.url).href,
+      mdiFileDocumentOutline,
+      mdiArrowDown,
+      mdiVuejs,
+      mdiPaletteOutline,
+      mdiCreationOutline,
+      photo,
+      resumeUrl,
+      ready: false,
+
     };
   },
   mounted() {
-    setTimeout(() => { this.mounted = true; }, 100);
-  },
-  methods: {
-    scrollTo(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    },
-    openResume() {
-      window.open(new URL('../assets/PaulRossResume2026.pdf', import.meta.url).href, "_blank");
-    },
+    // next frame, so the load sequence transitions from its start state
+    requestAnimationFrame(() => requestAnimationFrame(() => (this.ready = true)));
   },
 };
 </script>
 
 <style scoped>
-.hero-section {
-  min-height: 100vh;
-  max-height: 100vh;
+.hero {
+  position: relative;
   display: flex;
   align-items: center;
-  position: relative;
+  padding: calc(var(--header-h) + 72px) 0 96px;
   overflow: hidden;
-  padding-top: 72px;
 }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.gradient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.4;
-}
-
-.orb-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 70%);
-  top: -160px;
-  right: -160px;
-}
-
-.orb-2 {
-  width: 380px;
-  height: 380px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.16), transparent 70%);
-  bottom: -80px;
-  left: -80px;
-}
-
-.grid-overlay {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.hero-container {
+.hero-grid {
   position: relative;
-  z-index: 1;
-  max-width: 1200px;
-}
-
-.hero-row {
-  min-height: calc(100vh - 144px);
-}
-
-.hero-content {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hero-content.animate-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-badge {
-  display: inline-flex;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  gap: 64px;
   align-items: center;
-  gap: 6px;
-  padding: 6px 16px;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid var(--border-subtle);
-  border-radius: 100px;
-  font-size: 0.8rem;
+}
+
+.hello {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  color: var(--graphite);
   font-weight: 500;
-  color: var(--accent-primary);
-  margin-bottom: 18px;
 }
 
-.hero-badge .v-icon {
-  animation: pulse-dot 2s ease-in-out infinite;
-}
 
-@keyframes pulse-dot {
-
-  0%,
-  100% {
-    opacity: 1
-  }
-
-  50% {
-    opacity: 0.3
-  }
-}
-
-.hero-name {
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -2px;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.hero-title {
-  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: 14px;
-}
-
-.accent-amp {
-  color: var(--accent-primary);
+.name {
+  font-size: clamp(3.4rem, 9vw, 7.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.012em;
   font-weight: 700;
+  margin: 4px 0 24px;
 }
 
-.hero-description {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: var(--text-muted);
-  max-width: 480px;
+.lede {
+  font-size: clamp(1.15rem, 1.8vw, 1.375rem);
+  line-height: 1.55;
+  max-width: 36ch;
   margin-bottom: 24px;
 }
 
-.tech-hl {
-  color: var(--accent-primary);
-  font-weight: 600;
-}
-
-.company-hl {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.hero-actions {
+.chips {
+  list-style: none;
   display: flex;
-  gap: 12px;
-  margin-bottom: 28px;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 38px;
 }
 
-.hero-btn-primary {
-  text-transform: none;
-  font-weight: 600;
-  padding: 0 28px;
-}
-
-.hero-btn-secondary {
-  text-transform: none;
-  font-weight: 600;
-  color: var(--text-secondary) !important;
-  border-color: var(--border-subtle) !important;
-  padding: 0 24px;
-}
-
-.hero-btn-secondary:hover {
-  border-color: var(--accent-primary) !important;
-  color: var(--text-primary) !important;
-}
-
-.hero-socials {
-  display: flex;
-  gap: 16px;
-}
-
-.hero-socials a {
-  color: var(--text-muted);
-  transition: all 0.25s ease;
-  display: flex;
+.chips li {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  border: 1px solid transparent;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 14px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 20px -12px rgba(0, 0, 0, 0.8);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease;
 }
 
-.hero-socials a:hover {
-  color: var(--accent-primary);
-  background: rgba(99, 102, 241, 0.1);
-  border-color: var(--border-subtle);
+.chips li:hover {
   transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--c) 60%, transparent);
 }
 
-.hero-image-col {
-  display: flex;
-  justify-content: center;
+.chip-icon {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
 }
 
-.headshot-wrapper {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.actions .btn {
+  min-height: 56px;
+  padding: 0 30px;
+  font-size: 1.0625rem;
+  gap: 12px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px rgba(110, 211, 158, 0.18);
+}
+
+/* ---------- taped photo ---------- */
+.photo-col {
   position: relative;
-  width: 310px;
-  height: 390px;
+  justify-self: center;
+  width: min(100%, 360px);
+}
+
+
+.polaroid {
+  position: relative;
+  background: #F2F4F8;
+  padding: 14px 14px 0;
+  border-radius: 4px;
+  transform: rotate(2.5deg) translateY(16px);
   opacity: 0;
-  transform: translateY(30px) scale(0.95);
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s, opacity 0.6s ease 0.15s;
 }
 
-.headshot-wrapper.animate-in {
+.ready .polaroid {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: rotate(2.5deg);
 }
 
-.headshot-glow {
-  position: absolute;
-  inset: -24px;
-  background:
-    radial-gradient(ellipse at 65% 30%, rgba(134, 197, 100, 0.14), transparent 55%),
-    radial-gradient(ellipse at 30% 75%, rgba(99, 102, 241, 0.18), transparent 65%),
-    radial-gradient(ellipse at 80% 80%, rgba(245, 197, 80, 0.08), transparent 50%);
-  border-radius: 32px;
-  filter: blur(2px);
-}
-
-.headshot-img {
+.polaroid img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 24px;
-  position: relative;
-  z-index: 1;
-  border: 2px solid rgba(160, 185, 130, 0.25);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.04);
+  height: auto;
+  border-radius: 2px;
 }
 
-.headshot-ring {
+.polaroid-caption {
+  color: #243049;
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
+  padding: 12px 0 14px;
+}
+
+.tape {
   position: absolute;
-  inset: -8px;
-  border-radius: 28px;
-  border: 1px dashed rgba(160, 185, 130, 0.3);
-  animation: slow-rotate 30s linear infinite;
-}
-
-@keyframes slow-rotate {
-  from {
-    transform: rotate(0)
-  }
-
-  to {
-    transform: rotate(360deg)
-  }
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 30px;
+  top: -14px;
   left: 50%;
-  transform: translateX(-50%);
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.3s;
+  width: 110px;
+  height: 30px;
+  margin-left: -55px;
+  background: rgba(255, 211, 110, 0.78);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 1;
 }
 
-.scroll-indicator:hover {
-  opacity: 1;
-}
-
-.bounce {
-  animation: bounce 2s ease-in-out infinite;
-}
-
-@keyframes bounce {
-
-  0%,
-  20%,
-  50%,
-  80%,
-  100% {
-    transform: translateY(0)
-  }
-
-  40% {
-    transform: translateY(-8px)
-  }
-
-  60% {
-    transform: translateY(-4px)
-  }
-}
 
 @media (max-width: 960px) {
-  .hero-row {
-    text-align: center;
+  .hero {
+    min-height: 0;
   }
 
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 64px;
   }
 
-  .hero-description {
-    text-align: center;
+  .photo-col {
+    width: min(74%, 320px);
+    justify-self: start;
+    margin-left: 4%;
   }
 
-  .hero-actions {
-    justify-content: center;
-  }
-
-  .hero-socials {
-    justify-content: center;
-  }
-
-  .headshot-wrapper {
-    width: 230px;
-    height: 290px;
-    margin-bottom: 24px;
-  }
-
-  .hero-image-col {
-    order: -1;
-  }
 }
 
 @media (max-width: 600px) {
-  .hero-section {
-    padding-top: 60px;
+  .actions .btn {
+    flex: 1 1 100%;
   }
 
-  .headshot-wrapper {
-    width: 180px;
-    height: 230px;
+  .chips {
+    gap: 10px;
   }
 
-  .hero-actions {
-    flex-direction: column;
-    width: 100%;
-    max-width: 300px;
+  .chips li {
+    font-size: 0.95rem;
+    padding: 5px 14px 5px 5px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .polaroid,
+  .ready .polaroid {
+    opacity: 1;
+    transform: rotate(2.5deg);
+  }
+
 }
 </style>

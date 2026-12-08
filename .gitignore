@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Files saved by Claude and OneDrive duplicates
+Claude outputs/
+public/og-image-*.png
